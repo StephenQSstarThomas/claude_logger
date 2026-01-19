@@ -1,0 +1,25 @@
+#!/bin/bash
+#
+# claude-log: Wrapper for claude command with automatic log syncing
+#
+# Usage: claude-log [args...]
+#   Same arguments as 'claude' command
+#
+# After the claude session ends, automatically syncs to SQLite database.
+#
+
+SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
+SYNC_SCRIPT="$SCRIPT_DIR/claude_log_sync.py"
+
+# Run claude with all passed arguments
+claude "$@"
+EXIT_CODE=$?
+
+# Sync logs after claude exits
+echo ""
+echo "[claude-log] Syncing conversation to database..."
+python3 "$SYNC_SCRIPT" sync --quiet
+
+echo "[claude-log] Done. View logs with: python3 $SYNC_SCRIPT sessions"
+
+exit $EXIT_CODE

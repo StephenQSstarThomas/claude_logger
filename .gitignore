@@ -1,0 +1,4 @@
+claude_logs.db
+jsonl_exports/
+__pycache__/
+*.pyc
